@@ -12,6 +12,7 @@ if (interactive()) {
   source("./tests/testthat/helper-ableToRun.R")
   source("./tests/testthat/helper-generateCohortTableCDMC.R")
   source("./tests/testthat/helper-generateCohortTableCG.R")
+  source("./tests/testthat/setup.R")
 }
 
 
