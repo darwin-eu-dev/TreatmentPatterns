@@ -56,6 +56,11 @@ utils::globalVariables(
     "concept_id",
     "year_of_birth",
     "gender_concept_id",
-    ":="
+    ":=",
+    "cohort_name",
+    "event_cohort",
+    "target_cohort",
+    "target_cohort_name",
+    "value"
   )
 )
