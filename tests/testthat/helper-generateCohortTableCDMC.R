@@ -3,7 +3,7 @@ generateCohortTableCDMC <- function() {
     cohortTableName <- "cohort_table"
     
     con <- DBI::dbConnect(
-      duckdb::duckdb(shared_home = FALSE),
+      duckdb::duckdb(shared_home = TRUE),
       dbdir = CDMConnector::eunomiaDir()
     )
 
