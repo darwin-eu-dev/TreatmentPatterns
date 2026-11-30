@@ -6,6 +6,9 @@ if (interactive()) {
 
 require("withr", quietly = TRUE, warn.conflicts = FALSE, character.only = TRUE)
 require("stats", quietly = TRUE, warn.conflicts = FALSE, character.only = TRUE)
+require("testthat", quietly = TRUE, warn.conflicts = FALSE, character.only = TRUE)
+require("TreatmentPatterns", quietly = TRUE, warn.conflicts = FALSE, character.only = TRUE)
+require("dplyr", quietly = TRUE, warn.conflicts = FALSE, character.only = TRUE)
 
 # if (Sys.getenv("EUNOMIA_DATA_FOLDER_CG") == "") {
 #   Sys.setenv("EUNOMIA_DATA_FOLDER_CG" = tempfile("eunomiaData_CG"))

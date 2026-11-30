@@ -1,8 +1,3 @@
-# Global ----
-library(testthat)
-library(TreatmentPatterns)
-library(dplyr)
-
 test_that("computePathways DatabaseConnector", {
   skip_on_cran()
   skip_if_not(ableToRun()$CG)
