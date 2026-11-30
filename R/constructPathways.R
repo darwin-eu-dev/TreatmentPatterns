@@ -247,8 +247,8 @@ adjustTargetToObs <- function(tbl) {
       obsEnd = .data$observation_period_end_date - as.Date("1970-01-01")
     ) |>
     dplyr::mutate(
-      startDate = pmax(.data$startDate, .data$obsStart),
-      endDate = pmin(.data$endDate, .data$obsEnd)
+      startDate = pmax(.data$startDate, .data$obsStart, na.rm = TRUE),
+      endDate = pmin(.data$endDate, .data$obsEnd, na.rm = TRUE)
     )
 }
 
