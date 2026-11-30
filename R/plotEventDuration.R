@@ -110,22 +110,29 @@ plotEventDuration <- function(eventDurations, minCellCount = 0, treatmentGroups 
   checkInstall("ggplot2")
   checkInstall("visOmopResults")
 
-  eventDurations <- eventDurations %>%
-    filter(
+  eventDurations <- eventDurations |>
+    dplyr::filter(
       .data$event_count >= minCellCount,
-      case_when(
-        treatmentGroups == "both" ~ .data$event_name == .data$event_name,
-        treatmentGroups == "group" ~ .data$event_name %in% c("mono-event", "combination-event"),
-        treatmentGroups == "individual" ~ !.data$event_name %in% c("mono-event", "combination-event")
-      ),
-      case_when(
-        is.null(eventLines) ~ .data$event_name == .data$event_name,
-        .default = .data$line %in% c(as.character(eventLines), "overall")
-      ),
-      case_when(
-        includeOverall ~ .data$event_name == .data$event_name,
-        .default = !.data$line == "overall"
-      )
+
+      if (!!treatmentGroups == "both") {
+        .data$event_name == .data$event_name
+      } else if (!!treatmentGroups == "group") {
+        .data$event_name %in% c("mono-event", "combination-event")
+      } else if (!!treatmentGroups == "individual") {
+        !.data$event_name %in% c("mono-event", "combination-event")
+      },
+
+      if (is.null(!!eventLines)) {
+        .data$event_name == .data$event_name
+      } else {
+        .data$line %in% c(as.character(eventLines), "overall")
+      },
+
+      if (!!includeOverall) {
+        .data$event_name == .data$event_name
+      } else {
+        !.data$line == "overall"
+      }
     )
   
   ggplot2::ggplot(data = eventDurations) +
